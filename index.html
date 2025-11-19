@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Telesecundaria Carlos I. Betancourt - Renovada</title>
+    
+    <!-- Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- AOS.js (Animaciones en Scroll) --><link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    
+    <!-- Font Awesome (Iconos) --><link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    
+    <!-- Google Font (Inter) --><link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Definir colores personalizados de la imagen */
+        :root {
+            --color-primary-red: #8B2C2D; /* Rojo ladrillo oscuro */
+            --color-secondary-orange: #C75B3F; /* Naranja/Rojo más claro */
+            --color-background-cream: #F5EFE1; /* Blanco crema/beige de la pared */
+            --color-text-dark: #374151; /* Gris oscuro para texto */
+            --color-text-light: #f8fafc; /* Blanco suave */
+        }
+
+        /* Aplicar a Tailwind */
+        .bg-primary-red { background-color: var(--color-primary-red); }
+        .text-primary-red { color: var(--color-primary-red); }
+        .border-primary-red { border-color: var(--color-primary-red); }
+
+        .bg-secondary-orange { background-color: var(--color-secondary-orange); }
+        .text-secondary-orange { color: var(--color-secondary-orange); }
+        .border-secondary-orange { border-color: var(--color-secondary-orange); }
+
+        .bg-background-cream { background-color: var(--color-background-cream); }
+        .text-background-cream { color: var(--color-background-cream); }
+
+        .text-text-dark { color: var(--color-text-dark); }
+        .text-text-light { color: var(--color-text-light); }
+
+
+        /* Estilo base y fuente */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--color-background-cream); /* Fondo crema */
+            color: var(--color-text-dark); /* Texto oscuro */
+        }
+
+        /* Efecto de "perspectiva" 3D para las tarjetas */
+        .perspective-card {
+            perspective: 1000px;
+        }
+
+        .card-3d {
+            transition: transform 0.5s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s ease-in-out;
+            transform-style: preserve-3d;
+        }
+
+        .card-3d:hover {
+            transform: rotateY(5deg) rotateX(5deg) scale(1.03); /* Más sutil */
+            box-shadow: 0 10px 20px rgba(0,0,0,0.15); /* Sombra al hover */
+        }
+        
+        /* CORRECCIÓN: Se eliminó .section-container de aquí */
+        
+        /* Estilo para los títulos de sección */
+        /* CORRECCIÓN: Se eliminó .section-title de aquí, solo se mantiene el color base */
+        .section-title-color {
+            color: var(--color-primary-red); /* Títulos en rojo principal */
+        }
+
+        /* Estilo para el header hero con imagen de fondo */
+        .hero-bg {
+            background-image: url('https://placehold.co/1920x600/C75B3F/F5EFE1?text=Telesecundaria+Carlos+I.+Betancourt'); /* Usar color naranja como fondo si no hay imagen de la escuela */
+            background-size: cover;
+            background-position: center;
+            position: relative;
+        }
+
+        /* Overlay oscuro para la imagen de fondo */
+        .hero-bg::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 0, 0, 0.4); /* Oscurece un poco la imagen para el texto */
+            z-index: 1;
+        }
+
+        .hero-content > * {
+            position: relative;
+            z-index: 2;
+        }
+
+        /* --- INICIO: Carrusel Infinito para Instalaciones --- */
+        .carousel-container {
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+            /* máscara para difuminar los bordes */
+            -webkit-mask-image: linear-gradient(to right, transparent, white 10%, white 90%, transparent);
+            mask-image: linear-gradient(to right, transparent, white 10%, white 90%, transparent);
+        }
+
+        .carousel-track {
+            display: flex;
+            /* 12 imágenes (6 originales + 6 duplicadas) * 19rem (w-72 + px-2*2) = 228rem */
+            width: calc(19rem * 12); 
+            animation: scroll 40s linear infinite;
+        }
+
+        .carousel-container:hover .carousel-track {
+            animation-play-state: paused;
+        }
+
+        /* CORRECCIÓN: Se eliminaron .carousel-slide y .carousel-slide img de aquí */
+
+        @keyframes scroll {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                /* Mueve la mitad de la pista (las 6 imágenes originales) */
+                transform: translateX(calc(-19rem * 6)); 
+            }
+        }
+        /* --- FIN: Carrusel Infinito --- */
+
+    </style>
+</head>
+<body class="overflow-x-hidden"> <!-- CORRECCIÓN FINAL: Cambiado de 'overflow-x-clip' a 'overflow-x-hidden' -->
+
+    <!-- ===== Header y Navegación ===== --><nav class="bg-white/75 backdrop-blur-lg shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-4 md:px-6"> <!-- CORRECCIÓN: Padding horizontal reducido en móvil -->
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo o Nombre --><a href="#inicio" class="text-2xl font-bold text-primary-red">
+                    Telesecundaria
+                </a>
+                
+                <!-- Menú Desktop --><div class="hidden lg:flex space-x-6 items-center">
+                    <a href="#inicio" class="text-gray-700 hover:text-secondary-orange transition duration-300">Inicio</a>
+                    <a href="#acerca" class="text-gray-700 hover:text-secondary-orange transition duration-300">Acerca de</a>
+                    <a href="#personal" class="text-gray-700 hover:text-secondary-orange transition duration-300">Personal</a>
+                    <a href="#talleres" class="text-gray-700 hover:text-secondary-orange transition duration-300">Talleres</a>
+                    <a href="#instalaciones" class="text-gray-700 hover:text-secondary-orange transition duration-300">Instalaciones</a>
+                    <a href="#contacto" class="bg-primary-red text-white px-5 py-2 rounded-full font-medium hover:bg-secondary-orange transition duration-300 transform hover:scale-105">
+                        Contacto
+                    </a>
+                </div>
+                
+                <!-- Botón Menú Móvil --><button id="menu-btn" class="lg:hidden z-50 p-2 rounded-md hover:bg-gray-100 transition duration-300">
+                    <i class="fas fa-bars fa-2x text-primary-red"></i>
+                </button>
+            </div>
+        </div>
+        
+        <!-- Menú Móvil (Oculto por defecto) --><div id="mobile-menu" class="hidden lg:hidden absolute top-0 left-0 w-full h-screen bg-white flex flex-col items-center justify-center space-y-8 text-2xl z-40">
+            <a href="#inicio" class="mobile-link text-gray-800 hover:text-primary-red">Inicio</a>
+            <a href="#acerca" class="mobile-link text-gray-800 hover:text-primary-red">Acerca de</a>
+            <a href="#personal" class="mobile-link text-gray-800 hover:text-primary-red">Personal</a>
+            <a href="#talleres" class="mobile-link text-gray-800 hover:text-primary-red">Talleres</a>
+            <a href="#instalaciones" class="mobile-link text-gray-800 hover:text-primary-red">Instalaciones</a>
+            <a href="#contacto" class="mobile-link text-gray-800 hover:text-primary-red">Contacto</a>
+        </div>
+    </nav>
+
+    <!-- ===== Sección Hero (Inicio) ===== --><header id="inicio" class="hero-bg min-h-screen flex items-center justify-center text-white relative">
+        <!-- CORRECCIÓN: Se agregaron clases de .section-container directamente -->
+        <div class="hero-content text-center py-24 md:py-32 container mx-auto px-4 md:px-6 py-20 md:py-28"> <!-- CORRECCIÓN: Padding horizontal reducido en móvil -->
+            <img src="https://placehold.co/150x150/F5EFE1/8B2C2D?text=Logo" 
+                 alt="Logo Telesecundaria" 
+                 class="w-32 h-32 md:w-40 md:h-40 mx-auto rounded-full shadow-xl mb-8 perspective-card card-3d"
+                 data-aos="zoom-in"
+                 data-aos-duration="1000">
+                 
+            <h1 class="text-5xl md:text-7xl font-extrabold mb-6 drop-shadow-lg" data-aos="fade-down" data-aos-delay="200">
+                TELESECUNDARIA CARLOS I. BETANCOURT
+            </h1>
+            <p class="text-lg md:text-xl max-w-2xl mx-auto drop-shadow-md" data-aos="fade-up" data-aos-delay="400">
+                AVENIDA REFORMA #1, Ixticpan, Teziutlan, Pue.
+            </p>
+        </div>
+    </header>
+
+    <!-- ===== Sección Acerca de (Nueva) ===== -->
+    <!-- CORRECCIÓN: Se agregaron clases de .section-container directamente -->
+    <section id="acerca" class="container mx-auto px-4 md:px-6 py-20 md:py-28 bg-background-cream text-text-dark"> <!-- CORRECCIÓN: Padding horizontal reducido en móvil -->
+        <!-- CORRECCIÓN: Se agregaron clases de .section-title directamente -->
+        <h2 class="text-4xl md:text-5xl font-extrabold text-center mb-12 section-title-color" data-aos="fade-up">Acerca de Nosotros</h2>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+            <div data-aos="fade-right" data-aos-duration="1000">
+                <p class="text-lg md:text-xl leading-relaxed mb-6">
+                    La Telesecundaria "Carlos I. Betancourt" tiene una orgullosa historia de más de 40 años, brindando educación de calidad en la comunidad de Ixticpan, Teziutlán, Puebla. Nuestro compromiso es formar estudiantes íntegros, con valores y conocimientos sólidos para enfrentar los desafíos del futuro.
+                </p>
+                <p class="text-lg md:text-xl leading-relaxed">
+                    Creemos en una educación personalizada y en el desarrollo integral de cada alumno, fomentando su creatividad, pensamiento crítico y habilidades sociales. ¡Somos una comunidad dedicada a crecer juntos!
+                </p>
+            </div>
+            <div class="relative perspective-card" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+                <img src="https://placehold.co/600x400/8B2C2D/F5EFE1?text=Nuestra+Escuela" alt="Fachada de la Telesecundaria" class="w-full h-auto rounded-lg shadow-xl card-3d">
+                <div class="absolute bottom-4 right-4 bg-white/80 backdrop-blur-sm p-4 rounded-lg shadow-md text-sm text-primary-red font-semibold">
+                    <i class="fas fa-school mr-2"></i> Tradición y Futuro
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Sección Personal ===== -->
+    <!-- CORRECCIÓN: Se agregaron clases de .section-container directamente -->
+    <section id="personal" class="container mx-auto px-4 md:px-6 py-20 md:py-28 bg-primary-red text-white"> <!-- CORRECCIÓN: Padding horizontal reducido en móvil -->
+        <!-- CORRECCIÓN: Se agregaron clases de .section-title directamente -->
+        <h2 class="text-4xl md:text-5xl font-extrabold text-center mb-12 !text-white" data-aos="fade-up">Nuestro Personal Dedicado</h2>
+        <p class="text-center text-background-cream max-w-xl mx-auto text-lg mb-16" data-aos="fade-up" data-aos-delay="100">
+            Conoce a los profesionales que hacen posible nuestra labor educativa.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Tarjeta de Personal (Ejemplo 1) --><div class="perspective-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="card-3d bg-background-cream rounded-xl shadow-lg overflow-hidden border border-secondary-orange hover:border-primary-red transform-gpu">
+                    <div class="p-8 text-text-dark">
+                        <span class="inline-block bg-secondary-orange text-white px-4 py-1 rounded-full text-sm font-semibold mb-3">PRIMERO A</span>
+                        <h3 class="text-2xl font-bold text-primary-red mt-3">Carlos Hernandez Espinoza</h3>
+                        <p class="text-gray-700 text-lg">Maestro</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tarjeta de Personal (Ejemplo 2) --><div class="perspective-card" data-aos="fade-up" data-aos-delay="300">
+                <div class="card-3d bg-background-cream rounded-xl shadow-lg overflow-hidden border border-secondary-orange hover:border-primary-red transform-gpu">
+                    <div class="p-8 text-text-dark">
+                        <span class="inline-block bg-secondary-orange text-white px-4 py-1 rounded-full text-sm font-semibold mb-3">PRIMERO B</span>
+                        <h3 class="text-2xl font-bold text-primary-red mt-3">Imelda Hernandez Espinoza</h3>
+                        <p class="text-gray-700 text-lg">Maestra</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta de Personal (Ejemplo 3) --><div class="perspective-card" data-aos="fade-up" data-aos-delay="400">
+                <div class="card-3d bg-background-cream rounded-xl shadow-lg overflow-hidden border border-secondary-orange hover:border-primary-red transform-gpu">
+                    <div class="p-8 text-text-dark">
+                        <span class="inline-block bg-secondary-orange text-white px-4 py-1 rounded-full text-sm font-semibold mb-3">SEGUNDO A</span>
+                        <h3 class="text-2xl font-bold text-primary-red mt-3">Maria Inez Bello Navarro</h3>
+                        <p class="text-gray-700 text-lg">Maestra</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Tarjeta de Personal (Ejemplo 4) --><div class="perspective-card" data-aos="fade-up" data-aos-delay="500">
+                <div class="card-3d bg-background-cream rounded-xl shadow-lg overflow-hidden border border-secondary-orange hover:border-primary-red transform-gpu">
+                    <div class="p-8 text-text-dark">
+                        <span class="inline-block bg-secondary-orange text-white px-4 py-1 rounded-full text-sm font-semibold mb-3">APOYO ADMINISTRATIVO</span>
+                        <h3 class="text-2xl font-bold text-primary-red mt-3">Monica Giovany Carreon Arellano</h3>
+                        <p class="text-gray-700 text-lg">Licenciada</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta de Personal (Ejemplo 5) --><div class="perspective-card" data-aos="fade-up" data-aos-delay="600">
+                <div class="card-3d bg-background-cream rounded-xl shadow-lg overflow-hidden border border-secondary-orange hover:border-primary-red transform-gpu">
+                    <div class="p-8 text-text-dark">
+                        <span class="inline-block bg-secondary-orange text-white px-4 py-1 rounded-full text-sm font-semibold mb-3">EDUCACIÓN FÍSICA</span>
+                        <h3 class="text-2xl font-bold text-primary-red mt-3">Miguel Angel Gonzalez Miranda</h3>
+                        <p class="text-gray-700 text-lg">Maestro</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Tarjeta de Personal (Ejemplo 6) --><div class="perspective-card" data-aos="fade-up" data-aos-delay="700">
+                <div class="card-3d bg-background-cream rounded-xl shadow-lg overflow-hidden border border-secondary-orange hover:border-primary-red transform-gpu">
+                    <div class="p-8 text-text-dark">
+                        <span class="inline-block bg-secondary-orange text-white px-4 py-1 rounded-full text-sm font-semibold mb-3">APOYO DE INTENDENCIA</span>
+                        <h3 class="text-2xl font-bold text-primary-red mt-3">Maria Del Carmen Rocha Rivera</h3>
+                        <p class="text-gray-700 text-lg">Señora</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Sección Talleres ===== -->
+    <!-- CORRECCIÓN: Se agregaron clases de .section-container directamente -->
+    <section id="talleres" class="container mx-auto px-4 md:px-6 py-20 md:py-28 bg-background-cream text-text-dark"> <!-- CORRECCIÓN: Padding horizontal reducido en móvil -->
+        <!-- CORRECCIÓN: Se agregaron clases de .section-title directamente -->
+        <h2 class="text-4xl md:text-5xl font-extrabold text-center mb-12 section-title-color" data-aos="fade-up">Nuestros Talleres Creativos</h2>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16">
+            <!-- Columna Tecnológicos --><div data-aos="fade-right" data-aos-duration="1000">
+                <h3 class="text-3xl md:text-4xl font-extrabold text-secondary-orange mb-8 border-l-8 border-primary-red pl-4 leading-tight">Talleres Tecnológicos</h3>
+                <div class="space-y-6">
+                    <!-- Taller Card --><div class="bg-white p-6 rounded-lg shadow-md border-b-4 border-secondary-orange hover:shadow-xl transition duration-300 card-3d perspective-card">
+                        <h4 class="text-2xl font-semibold text-primary-red mb-2 flex items-center"><i class="fas fa-laptop-code mr-3"></i> Computación</h4>
+                        <p class="text-gray-700">Explora el mundo digital, aprende programación básica, ofimática y diseño gráfico para el futuro.</p>
+                    </div>
+                    <!-- Taller Card --><div class="bg-white p-6 rounded-lg shadow-md border-b-4 border-secondary-orange hover:shadow-xl transition duration-300 card-3d perspective-card">
+                        <h4 class="text-2xl font-semibold text-primary-red mb-2 flex items-center"><i class="fas fa-utensils mr-3"></i> Cocina</h4>
+                        <p class="text-gray-700">Desarrolla habilidades culinarias, aprende recetas nutritivas y técnicas de preparación de alimentos.</p>
+                    </div>
+                    <!-- Taller Card --><div class="bg-white p-6 rounded-lg shadow-md border-b-4 border-secondary-orange hover:shadow-xl transition duration-300 card-3d perspective-card">
+                        <h4 class="text-2xl font-semibold text-primary-red mb-2 flex items-center"><i class="fas fa-hand-sparkles mr-3"></i> Manualidades</h4>
+                        <p class="text-gray-700">Da rienda suelta a tu creatividad con proyectos hechos a mano, fomentando la destreza y el arte.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Columna Artísticos --><div data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+                <h3 class="text-3xl md:text-4xl font-extrabold text-secondary-orange mb-8 border-l-8 border-primary-red pl-4 leading-tight">Talleres Artísticos</h3>
+                <div class="space-y-6">
+                    <!-- Taller Card --><div class="bg-white p-6 rounded-lg shadow-md border-b-4 border-secondary-orange hover:shadow-xl transition duration-300 card-3d perspective-card">
+                        <h4 class="text-2xl font-semibold text-primary-red mb-2 flex items-center"><i class="fas fa-music mr-3"></i> Música</h4>
+                        <p class="text-gray-700">Aprende a tocar instrumentos, teoría musical y el arte de la expresión sonora.</p>
+                    </div>
+                    <!-- Taller Card --><div class="bg-white p-6 rounded-lg shadow-md border-b-4 border-secondary-orange hover:shadow-xl transition duration-300 card-3d perspective-card">
+                        <h4 class="text-2xl font-semibold text-primary-red mb-2 flex items-center"><i class="fas fa-child-reaching mr-3"></i> Danza</h4>
+                        <p class="text-gray-700">Explora diferentes estilos de danza, mejora tu coordinación, ritmo y expresión corporal.</p>
+                    </div>
+                    <!-- Taller Card --><div class="bg-white p-6 rounded-lg shadow-md border-b-4 border-secondary-orange hover:shadow-xl transition duration-300 card-3d perspective-card">
+                        <h4 class="text-2xl font-semibold text-primary-red mb-2 flex items-center"><i class="fas fa-paint-brush mr-3"></i> Pintura</h4>
+                        <p class="text-gray-700">Desarrolla tus habilidades artísticas, experimenta con colores y técnicas de pintura.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Sección Instalaciones (CORRECCIÓN 3: Carrusel) ===== -->
+    <!-- CORRECCIÓN: Se agregaron clases de .section-container directamente -->
+    <section id="instalaciones" class="container mx-auto px-4 md:px-6 py-20 md:py-28 bg-primary-red text-white"> <!-- CORRECCIÓN: Padding horizontal reducido en móvil -->
+        <!-- CORRECCIÓN: Se agregaron clases de .section-title directamente -->
+        <h2 class="text-4xl md:text-5xl font-extrabold text-center mb-12 !text-white" data-aos="fade-up">Nuestras Modernas Instalaciones</h2>
+        <p class="text-center text-background-cream max-w-xl mx-auto text-lg mb-16" data-aos="fade-up" data-aos-delay="100">
+            Un ambiente óptimo para el aprendizaje y el desarrollo integral.
+        </p>
+        
+        <!-- Carrusel Infinito -->
+        <div class="carousel-container" data-aos="fade-up" data-aos-delay="200">
+            <div class="carousel-track">
+                <!-- Imágenes Originales (1-6) -->
+                <!-- CORRECCIÓN: Se agregaron clases de .carousel-slide y .carousel-slide img directamente -->
+                <div class="flex-shrink-0 w-72 px-2"> <!-- CORRECCIÓN: Ancho y padding reducidos -->
+                    <img class="w-full h-56 object-cover rounded-lg shadow-xl" src="https://placehold.co/600x400/C75B3F/F5EFE1?text=Cancha" alt="Cancha deportiva">
+                </div>
+                <div class="flex-shrink-0 w-72 px-2"> <!-- CORRECCIÓN: Ancho y padding reducidos -->
+                    <img class="w-full h-56 object-cover rounded-lg shadow-xl" src="https://placehold.co/600x400/C75B3F/F5EFE1?text=Aulas" alt="Aulas equipadas">
+                </div>
+                <div class="flex-shrink-0 w-72 px-2"> <!-- CORRECCIÓN: Ancho y padding reducidos -->
+                    <img class="w-full h-56 object-cover rounded-lg shadow-xl" src="https://placehold.co/600x400/C75B3F/F5EFE1?text=Laboratorio" alt="Laboratorio de ciencias">
+                </div>
+                <div class="flex-shrink-0 w-72 px-2"> <!-- CORRECCIÓN: Ancho y padding reducidos -->
+                    <img class="w-full h-56 object-cover rounded-lg shadow-xl" src="https://placehold.co/600x400/C75B3F/F5EFE1?text=Comedor" alt="Comedor escolar">
+                </div>
+                <div class="flex-shrink-0 w-72 px-2"> <!-- CORRECCIÓN: Ancho y padding reducidos -->
+                    <img class="w-full h-56 object-cover rounded-lg shadow-xl" src="https://placehold.co/600x400/C75B3F/F5EFE1?text=Biblioteca" alt="Biblioteca">
+                </div>
+                <div class="flex-shrink-0 w-72 px-2"> <!-- CORRECCIÓN: Ancho y padding reducidos -->
+                    <img class="w-full h-56 object-cover rounded-lg shadow-xl" src="https://placehold.co/600x400/C75B3F/F5EFE1?text=Patio" alt="Patio central">
+                </div>
+                
+                <!-- Imágenes Duplicadas (1-6) para el bucle -->
+                <div class="flex-shrink-0 w-72 px-2"> <!-- CORRECCIÓN: Ancho y padding reducidos -->
+                    <img class="w-full h-56 object-cover rounded-lg shadow-xl" src="https://placehold.co/600x400/C75B3F/F5EFE1?text=Cancha" alt="Cancha deportiva">
+                </div>
+                <div class="flex-shrink-0 w-72 px-2"> <!-- CORRECCIÓN: Ancho y padding reducidos -->
+                    <img class="w-full h-56 object-cover rounded-lg shadow-xl" src="https://placehold.co/600x400/C75B3F/F5EFE1?text=Aulas" alt="Aulas equipadas">
+                </div>
+                <div class="flex-shrink-0 w-72 px-2"> <!-- CORRECCIÓN: Ancho y padding reducidos -->
+                    <img class="w-full h-56 object-cover rounded-lg shadow-xl" src="https://placehold.co/600x400/C75B3F/F5EFE1?text=Laboratorio" alt="Laboratorio de ciencias">
+                </div>
+                <div class="flex-shrink-0 w-72 px-2"> <!-- CORRECCIÓN: Ancho y padding reducidos -->
+                    <img class="w-full h-56 object-cover rounded-lg shadow-xl" src="https://placehold.co/600x400/C75B3F/F5EFE1?text=Comedor" alt="Comedor escolar">
+                </div>
+                <div class="flex-shrink-0 w-72 px-2"> <!-- CORRECCIÓN: Ancho y padding reducidos -->
+                    <img class="w-full h-56 object-cover rounded-lg shadow-xl" src="https://placehold.co/600x400/C75B3F/F5EFE1?text=Biblioteca" alt="Biblioteca">
+                </div>
+                <div class="flex-shrink-0 w-72 px-2"> <!-- CORRECCIÓN: Ancho y padding reducidos -->
+                    <img class="w-full h-56 object-cover rounded-lg shadow-xl" src="https://placehold.co/600x400/C75B3F/F5EFE1?text=Patio" alt="Patio central">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Sección Contacto ===== -->
+    <!-- CORRECCIÓN: Se agregaron clases de .section-container directamente -->
+    <section id="contacto" class="container mx-auto px-4 md:px-6 py-20 md:py-28 bg-background-cream text-text-dark"> <!-- CORRECCIÓN: Padding horizontal reducido en móvil -->
+        <!-- CORRECCIÓN: Se agregaron clases de .section-title directamente -->
+        <h2 class="text-4xl md:text-5xl font-extrabold text-center mb-12 section-title-color" data-aos="fade-up">¡Conéctate con Nosotros!</h2>
+        <p class="text-center text-gray-700 max-w-xl mx-auto text-lg mb-16" data-aos="fade-up" data-aos-delay="100">
+            Estamos aquí para resolver tus dudas y recibirte en nuestra comunidad.
+        </p>
+        
+        <div class="flex flex-col md:flex-row justify-center items-center space-y-10 md:space-y-0 md:space-x-16">
+            <!-- Redes Sociales --><div class="flex flex-col items-center space-y-6" data-aos="fade-right" data-aos-duration="1000">
+                <h3 class="text-2xl font-bold text-secondary-orange mb-4">Síguenos</h3>
+                <div class="flex space-x-8">
+                    <a href="https:/www.facebook.com/carlos.betancourt.18488169/" target="_blank" class="text-primary-red hover:text-secondary-orange transform hover:scale-125 transition duration-300">
+                        <i class="fa-brands fa-facebook-f fa-3x"></i>
+                    </a>
+                    <a href="https://api.whatsapp.com/send?phone=522331088747" target="_blank" class="text-primary-red hover:text-green-500 transform hover:scale-125 transition duration-300">
+                        <i class="fa-brands fa-whatsapp fa-3x"></i>
+                    </a>
+                    <a href="mailto:carlosi.betancourt@hotmail.com" class="text-primary-red hover:text-blue-500 transform hover:scale-125 transition duration-300">
+                        <i class="fa-solid fa-envelope fa-3x"></i>
+                    </a>
+                </div>
+            </div>
+            
+            <!-- Ubicación --><div class="text-center md:text-left flex flex-col items-center md:items-start" data-aos="fade-left" data-aos-duration="1000" data-aos-delay="200">
+                <h3 class="text-2xl font-bold text-secondary-orange mb-4">Visítanos</h3>
+                <a href="https://goo.gl/maps/W3eGRNCBpchURJZa8" target="_blank" class="flex items-center justify-center text-lg text-text-dark hover:text-primary-red transition duration-300">
+                    <i class="fa-solid fa-map-marker-alt fa-fw mr-3 text-2xl"></i>
+                    <span>Av. Reforma #1, Ixticpan, Teziutlan, Pue.</span>
+                </a>
+                <p class="text-gray-600 mt-2">¡Te esperamos!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== Footer ===== --><footer class="bg-gray-900 text-gray-300 py-10">
+        <div class="container mx-auto px-4 md:px-6 text-center"> <!-- CORRECCIÓN: Padding horizontal reducido en móvil -->
+            <p>&copy; 2024 Telesecundaria Carlos I. Betancourt. Todos los derechos reservados.</p>
+            <p class="text-sm mt-2">Diseño web modernizado. (Basado en el original de JESUS GIOVANNI HERNANDEZ ALEJO)</p>
+        </div>
+    </footer>
+
+    <!-- AOS.js (Animaciones en Scroll) --><script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    
+    <!-- Script para Menú Móvil y AOS --><script>
+        // Inicializa AOS (Animaciones en Scroll)
+        AOS.init({
+            duration: 1000, // Duración de la animación un poco más larga
+            once: true,    // La animación solo ocurre una vez
+            mirror: false  // No se repite al volver a hacer scroll
+        });
+
+        // Lógica del Menú Móvil
+        const menuBtn = document.getElementById('menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+        const body = document.body;
+
+        const toggleMenu = () => {
+            mobileMenu.classList.toggle('hidden');
+            body.classList.toggle('overflow-hidden'); // Evita el scroll del body cuando el menú está abierto
+            
+            // Cambia el ícono
+            const icon = menuBtn.querySelector('i');
+            if (mobileMenu.classList.contains('hidden')) {
+                icon.classList.remove('fa-times');
+                icon.classList.add('fa-bars');
+            } else {
+                icon.classList.remove('fa-bars');
+                icon.classList.add('fa-times');
+            }
+        };
+
+        // Evento para el botón
+        menuBtn.addEventListener('click', toggleMenu);
+
+        // Evento para cada link (cierra el menú al hacer clic)
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', toggleMenu);
+        });
+    </script>
+</body>
+</html>
